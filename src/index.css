@@ -1,19 +1,20 @@
 /* Website colors and fonts. Change one here and it changes everywhere,
    on the customer pages and the admin pages. */
 :root {
-  --primary: #1547e0; /* cobalt: buttons, links, prices */
-  --primary-dark: #0e339f;
-  --primary-soft: #e5edff;
-  --night: #07174d; /* deep blue: header, page tops, footer, admin menu */
-  --night-line: #2a429a;
-  --night-text: #c3d0f7;
-  --glow: #62e0ff; /* cyan light, only used on top of --night */
-  --text: #0f1c42;
-  --muted: #4e5b7d;
-  --bg: #f4f7fd;
+  --primary: #0b7a3e; /* green: buttons, links, prices */
+  --primary-dark: #075a2c;
+  --primary-soft: #e3f4e9;
+  --night: #06331d; /* deep green: header, page tops, footer, admin menu */
+  --night-line: #1f6a43;
+  --night-text: #c5e3d0;
+  --glow: #ffcb2e; /* Guiguinto gold, only used on top of --night */
+  --accent: #c8202f; /* Guiguinto red: small details such as event dates */
+  --text: #10291b;
+  --muted: #4c6254;
+  --bg: #f5f9f5;
   --surface: #ffffff;
-  --border: #d0daef;
-  --field: #7f8db3;
+  --border: #cfe0d4;
+  --field: #74907e;
   --danger: #b3173a;
   --danger-soft: #fdeaee;
   --radius: 5px;

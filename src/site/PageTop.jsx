@@ -1,4 +1,4 @@
-// The dark blue area at the top of a page: title, short text, and a search box
+// The dark green area at the top of a page: title, short text, and a search box
 function PageTop({ title, text, children }) {
   return (
     <header className="page-top">
