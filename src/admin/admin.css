@@ -1,0 +1,296 @@
+/* Styles for the admin pages only. Colors come from src/index.css. */
+.admin-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding: 0.75rem 1.25rem;
+  color: #fff;
+  background: var(--primary);
+}
+
+.admin-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1;
+  gap: 0.25rem;
+}
+
+.admin-header nav a {
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.admin-header nav a:hover,
+.admin-header nav a.active {
+  background: var(--primary-dark);
+}
+
+.admin-main {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 4rem;
+}
+
+.admin h1 {
+  font-size: 1.6rem;
+  line-height: 1.25;
+}
+
+.login {
+  max-width: 26rem;
+  margin: 0 auto;
+  padding: 4rem 1rem;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.form {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.25rem;
+}
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+  padding: 1.25rem;
+}
+
+.inline-form .field {
+  flex: 1 1 14rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.admin small,
+.muted {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.admin input:not([type='checkbox']),
+.admin select,
+.admin textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #8b9590;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 400;
+  color: inherit;
+  background: var(--surface);
+}
+
+.admin textarea {
+  resize: vertical;
+}
+
+.admin :focus-visible {
+  outline: 3px solid #f2b632;
+  outline-offset: 2px;
+}
+
+.admin fieldset {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.admin legend {
+  padding: 0 0.35rem;
+  font-weight: 600;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--primary);
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  color: #fff;
+  background: var(--primary);
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--primary-dark);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.button.secondary {
+  border-color: var(--border);
+  color: var(--text);
+  background: var(--surface);
+}
+
+.button.secondary:hover {
+  background: var(--primary-soft);
+}
+
+.button.danger {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: var(--surface);
+}
+
+.button.danger:hover {
+  background: var(--danger-soft);
+}
+
+.error {
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-weight: 400;
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.page-title,
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.page-title {
+  justify-content: space-between;
+}
+
+.grow {
+  flex: 1 1 12rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.admin .row > input:not([type='checkbox']) {
+  flex: 1 1 12rem;
+}
+
+.admin .row > select {
+  flex: 0 1 9rem;
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.25rem;
+}
+
+.checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: 0.25rem 1rem;
+}
+
+.checks label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.5rem;
+}
+
+.checks input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--primary);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  padding: 0.85rem 1.25rem;
+}
+
+.list li + li {
+  border-top: 1px solid var(--border);
+}
+
+.thumb {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 6px;
+  object-fit: contain;
+  background: var(--bg);
+}
+
+.preview {
+  max-width: 10rem;
+  max-height: 10rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1rem;
+}
+
+.count {
+  display: grid;
+  padding: 1.1rem 1.25rem;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.count:hover {
+  border-color: var(--primary);
+}
+
+.count strong {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+/* Phones: menu on its own line, and list buttons under the text */
+@media (max-width: 40rem) {
+  .admin-header {
+    justify-content: space-between;
+  }
+
+  .admin-header nav {
+    order: 1;
+    flex: 1 0 100%;
+  }
+
+  .list .grow {
+    flex-basis: calc(100% - 4rem);
+  }
+}

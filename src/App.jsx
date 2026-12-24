@@ -1,31 +1,23 @@
-import { useEffect, useState } from 'react'
-import { supabase } from './lib/supabase'
+import { lazy, Suspense } from 'react'
+import { Route, Routes } from 'react-router'
+import HomePage from './pages/HomePage.jsx'
+import NotFoundPage from './pages/NotFoundPage.jsx'
+
+// Downloaded only when someone opens an /admin page, so customers get a faster site
+const AdminApp = lazy(() => import('./admin/AdminApp.jsx'))
 
 function App() {
-  const [message, setMessage] = useState('Connecting...')
+  return (
+    <Suspense fallback={<p className="simple-page">Loading...</p>}>
+      <Routes>
+        {/* Customer pages (Phase 4 adds Directory, Services and Products) */}
+        <Route path="/" element={<HomePage />} />
 
-  useEffect(() => {
-    async function testConnection() {
-      const { data, error } = await supabase.from('categories').select('name')
-      if (error) {
-        setMessage('Error: ' + error.message)
-        return
-      }
-      const names = data.map((category) => category.name).join(', ')
-
-      // This must be blocked, because nobody is signed in
-      const { error: addError } = await supabase
-        .from('categories')
-        .insert({ name: 'Hacker test' })
-
-      setMessage(
-        `Categories: ${names || 'none'} | Security: ${addError ? 'working' : 'NOT WORKING'}`,
-      )
-    }
-    testConnection()
-  }, [])
-
-  return <h1>{message}</h1>
+        <Route path="/admin/*" element={<AdminApp />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </Suspense>
+  )
 }
 
 export default App
