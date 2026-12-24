@@ -48,6 +48,12 @@ function DashboardPage() {
           </Link>
         ))}
       </div>
+      <h2>Add something new</h2>
+      <div className="row">
+        <Link className="button" to="/admin/companies/new">Add company</Link>
+        <Link className="button" to="/admin/products/new">Add product</Link>
+        <Link className="button" to="/admin/events/new">Add event</Link>
+      </div>
       <p className="muted">
         First time? Add categories and services first, then companies, then products.
       </p>

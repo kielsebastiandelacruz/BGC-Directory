@@ -1,4 +1,5 @@
-import { Navigate, NavLink, Outlet } from 'react-router'
+import { Link, Navigate, NavLink, Outlet } from 'react-router'
+import { SITE } from '../lib/site'
 import { supabase } from '../lib/supabase'
 import { useAdminSession } from './useAdminSession'
 import './admin.css'
@@ -43,9 +44,12 @@ function AdminLayout() {
   }
 
   return (
-    <div className="admin">
+    <div className="admin admin-shell">
       <header className="admin-header">
-        <strong>BGC Directory Admin</strong>
+        <div className="admin-brand">
+          <img src={SITE.logo} alt="" width="40" height="40" />
+          <strong>{SITE.acronym} Admin</strong>
+        </div>
         <nav aria-label="Admin">
           {LINKS.map((link) => (
             <NavLink key={link.to} to={link.to} end={link.end}>
@@ -53,7 +57,11 @@ function AdminLayout() {
             </NavLink>
           ))}
         </nav>
-        <button className="button secondary" onClick={logOut}>Log out</button>
+        <div className="admin-account">
+          <span className="admin-email">{email}</span>
+          <Link to="/">View website</Link>
+          <button className="button" onClick={logOut}>Log out</button>
+        </div>
       </header>
       <main className="admin-main">
         <Outlet />

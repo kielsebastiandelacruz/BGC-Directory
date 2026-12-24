@@ -1,19 +1,29 @@
-/* Website colors. Change a color here and it changes everywhere. */
+/* Website colors and fonts. Change one here and it changes everywhere,
+   on the customer pages and the admin pages. */
 :root {
-  --primary: #14532d;
-  --primary-dark: #0d3a1f;
-  --primary-soft: #e8f2ec;
-  --text: #1f2937;
-  --muted: #5b6472;
-  --bg: #f5f7f6;
+  --primary: #1547e0; /* cobalt: buttons, links, prices */
+  --primary-dark: #0e339f;
+  --primary-soft: #e5edff;
+  --night: #07174d; /* deep blue: header, page tops, footer, admin menu */
+  --night-line: #2a429a;
+  --night-text: #c3d0f7;
+  --glow: #62e0ff; /* cyan light, only used on top of --night */
+  --text: #0f1c42;
+  --muted: #4e5b7d;
+  --bg: #f4f7fd;
   --surface: #ffffff;
-  --border: #d5dbd8;
-  --danger: #b42318;
-  --danger-soft: #fdecea;
+  --border: #d0daef;
+  --field: #7f8db3;
+  --danger: #b3173a;
+  --danger-soft: #fdeaee;
+  --radius: 5px;
 
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Onest Variable', system-ui, 'Segoe UI', sans-serif;
+  --font-title: 'Saira Variable', var(--font-body);
+
+  font-family: var(--font-body);
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--text);
   background: var(--bg);
 }
@@ -30,6 +40,16 @@ body {
 
 h1,
 h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-stretch: 112%;
+  font-weight: 650;
+  line-height: 1.15;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
 p {
   margin: 0;
 }
@@ -38,10 +58,24 @@ a {
   color: var(--primary);
 }
 
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
 .simple-page {
   max-width: 40rem;
   margin: 0 auto;
-  padding: 4rem 1rem;
+  padding: 4rem 1.25rem;
   display: grid;
   gap: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
