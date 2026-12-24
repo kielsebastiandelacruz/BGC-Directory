@@ -3,6 +3,7 @@ import { Navigate } from 'react-router'
 import { supabase } from '../lib/supabase'
 import { friendlyError } from '../lib/helpers'
 import { useAdminSession } from './useAdminSession'
+import { SITE } from '../lib/site'
 import './admin.css'
 
 function LoginPage() {
@@ -38,6 +39,7 @@ function LoginPage() {
   return (
     <main className="admin login">
       <form className="card form" onSubmit={handleSubmit}>
+        <img src={SITE.logo} alt="" width="56" height="56" />
         <h1>Admin login</h1>
         <label className="field">
           Email

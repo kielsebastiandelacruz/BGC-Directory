@@ -1,55 +1,131 @@
-/* Styles for the admin pages only. Colors come from src/index.css. */
+/* Styles for the admin pages only. Colors and fonts come from src/index.css. */
+.admin-shell {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  align-items: start;
+  min-height: 100vh;
+}
+
 .admin-header {
+  position: sticky;
+  top: 0;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1.5rem;
-  padding: 0.75rem 1.25rem;
+  flex-direction: column;
+  gap: 1.75rem;
+  height: 100vh;
+  padding: 1.25rem 0.9rem;
+  overflow-y: auto;
   color: #fff;
-  background: var(--primary);
+  background: var(--night);
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0 0.35rem;
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  font-stretch: 112%;
+}
+
+.admin-brand img,
+.login img {
+  object-fit: contain;
 }
 
 .admin-header nav {
-  display: flex;
-  flex-wrap: wrap;
-  flex: 1;
-  gap: 0.25rem;
+  display: grid;
+  gap: 0.2rem;
 }
 
 .admin-header nav a {
-  padding: 0.5rem 0.75rem;
-  border-radius: 6px;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius);
+  font-weight: 500;
   color: #fff;
   text-decoration: none;
 }
 
-.admin-header nav a:hover,
+.admin-header nav a:hover {
+  background: var(--night-line);
+}
+
 .admin-header nav a.active {
-  background: var(--primary-dark);
+  font-weight: 650;
+  color: var(--night);
+  background: var(--glow);
+}
+
+.admin-account {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding: 1rem 0.35rem 0;
+  border-top: 1px solid var(--night-line);
+}
+
+.admin-account a {
+  color: #fff;
+}
+
+.admin-email {
+  font-size: 0.925rem;
+  color: var(--night-text);
+  overflow-wrap: anywhere;
+}
+
+.admin-account .button {
+  border-color: var(--night-text);
+  background: none;
+}
+
+.admin-account .button:hover {
+  background: var(--night-line);
+}
+
+.admin-header :focus-visible {
+  outline-color: var(--glow);
 }
 
 .admin-main {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
-  max-width: 60rem;
+  width: 100%;
+  max-width: 66rem;
   margin: 0 auto;
-  padding: 1.5rem 1rem 4rem;
+  padding: 2.25rem 2rem 4rem;
 }
 
 .admin h1 {
-  font-size: 1.6rem;
-  line-height: 1.25;
+  font-size: 2rem;
+}
+
+.admin h2 {
+  margin-top: 0.75rem;
+  font-size: 1.3rem;
 }
 
 .login {
-  max-width: 26rem;
-  margin: 0 auto;
-  padding: 4rem 1rem;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  color: #fff;
+  background: var(--night);
+}
+
+.login .card {
+  width: min(100%, 25rem);
+  padding: 2rem;
+  color: var(--text);
 }
 
 .card {
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: var(--surface);
 }
 
@@ -91,8 +167,8 @@
   min-width: 0;
   min-height: 2.75rem;
   padding: 0.6rem 0.75rem;
-  border: 1px solid #8b9590;
-  border-radius: 6px;
+  border: 1px solid var(--field);
+  border-radius: var(--radius);
   font: inherit;
   font-weight: 400;
   color: inherit;
@@ -103,11 +179,6 @@
   resize: vertical;
 }
 
-.admin :focus-visible {
-  outline: 3px solid #f2b632;
-  outline-offset: 2px;
-}
-
 .admin fieldset {
   display: grid;
   gap: 0.75rem;
@@ -115,7 +186,7 @@
   margin: 0;
   padding: 1rem;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 
 .admin legend {
@@ -130,7 +201,7 @@
   min-height: 2.75rem;
   padding: 0.5rem 1rem;
   border: 1px solid var(--primary);
-  border-radius: 6px;
+  border-radius: var(--radius);
   font: inherit;
   font-weight: 600;
   text-decoration: none;
@@ -170,7 +241,7 @@
 
 .error {
   padding: 0.75rem 1rem;
-  border-radius: 6px;
+  border-radius: var(--radius);
   font-weight: 400;
   color: var(--danger);
   background: var(--danger-soft);
@@ -244,7 +315,7 @@
 .thumb {
   width: 3rem;
   height: 3rem;
-  border-radius: 6px;
+  border-radius: var(--radius);
   object-fit: contain;
   background: var(--bg);
 }
@@ -253,43 +324,92 @@
   max-width: 10rem;
   max-height: 10rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   object-fit: contain;
 }
 
+/* Dashboard totals, one strip divided by lines */
 .counts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  gap: 1rem;
+  gap: 1px;
+  padding: 1px;
+  overflow: hidden;
+  border-radius: var(--radius);
 }
 
 .count {
   display: grid;
   padding: 1.1rem 1.25rem;
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 0 0 1px var(--border);
   text-decoration: none;
   color: var(--text);
 }
 
 .count:hover {
-  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.count:focus-visible {
+  outline-offset: -3px;
 }
 
 .count strong {
-  font-size: 2rem;
-  line-height: 1.2;
+  font-family: var(--font-title);
+  font-size: 2.75rem;
+  font-stretch: 112%;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--primary);
 }
 
-/* Phones: menu on its own line, and list buttons under the text */
-@media (max-width: 40rem) {
+.list li:hover {
+  background: var(--bg);
+}
+
+/* Tablets and phones: the side menu moves to the top */
+@media (max-width: 56rem) {
+  .admin-shell {
+    display: block;
+  }
+
   .admin-header {
+    position: static;
+    flex-flow: row wrap;
+    align-items: center;
     justify-content: space-between;
+    gap: 0.75rem;
+    height: auto;
+    padding: 0.75rem 1rem;
   }
 
   .admin-header nav {
+    display: flex;
+    flex-wrap: wrap;
     order: 1;
     flex: 1 0 100%;
   }
 
+  .admin-account {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .admin-email {
+    display: none;
+  }
+
+  .admin-main {
+    padding: 1.5rem 1rem 3rem;
+  }
+}
+
+@media (max-width: 40rem) {
   .list .grow {
     flex-basis: calc(100% - 4rem);
   }
