@@ -1,8 +1,9 @@
 import { Link, useParams } from 'react-router'
 import { formatPrice } from '../lib/helpers'
+import { productPhotos } from '../lib/images'
 import { loadProduct } from '../lib/queries'
 import ContactLinks from '../site/ContactLinks.jsx'
-import Picture from '../site/Picture.jsx'
+import PhotoGallery from '../site/PhotoGallery.jsx'
 import Status from '../site/Status.jsx'
 import { useData } from '../site/useData'
 import { usePageTitle } from '../site/usePageTitle'
@@ -19,7 +20,7 @@ function ProductPage() {
   const company = product.companies
   return (
     <article className="section product-page">
-      <Picture className="product-photo-large" src={product.image_url} name={product.name} />
+      <PhotoGallery key={product.id} photos={productPhotos(product)} name={product.name} />
       <div className="product-info">
         <p className="quiet">{product.categories.name}</p>
         <h1>{product.name}</h1>

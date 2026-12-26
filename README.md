@@ -13,8 +13,14 @@ hosted on Cloudflare Workers.
 3. Copy `.env.example`, name the copy `.env.local`, and fill in the two Supabase values.
 4. Run `npm run dev` and open http://localhost:5173.
 
-For a new Supabase project, first run `supabase/migrations/001_initial_schema.sql` in the
-Supabase SQL Editor.
+For a new Supabase project, first run the files in `supabase/migrations` in the Supabase SQL
+Editor, in order: 001, then 002.
+
+## Add many products with Excel
+
+In the admin, open Products > Import from Excel. Download the template, fill it in, then upload
+it. The rules for the rows are in `src/lib/productImport.js`. Photos are added on each product
+after the import, up to five per product.
 
 ## Put changes online
 

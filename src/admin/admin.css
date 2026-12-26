@@ -369,6 +369,85 @@
   background: var(--bg);
 }
 
+/* Product photos, up to five */
+.photo-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo-list li {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.photo-list img {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  object-fit: contain;
+  background: var(--bg);
+}
+
+.photo-main {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  color: var(--primary);
+}
+
+/* Excel import: the list to check */
+.table-scroll {
+  max-height: 32rem;
+  overflow: auto;
+}
+
+.import-table {
+  width: 100%;
+  min-width: 44rem;
+  border-collapse: collapse;
+}
+
+.import-table th,
+.import-table td {
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.import-table th {
+  position: sticky;
+  top: 0;
+  white-space: nowrap;
+  background: var(--primary-soft);
+}
+
+.import-table td:nth-child(2) {
+  width: 15rem;
+}
+
+.import-ready strong {
+  color: var(--primary);
+}
+
+.import-skip {
+  color: var(--muted);
+}
+
+.import-error {
+  background: var(--danger-soft);
+}
+
+.import-error strong {
+  color: var(--danger);
+}
+
 /* Tablets and phones: the side menu moves to the top */
 @media (max-width: 56rem) {
   .admin-shell {

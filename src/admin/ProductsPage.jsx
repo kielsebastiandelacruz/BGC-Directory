@@ -1,16 +1,35 @@
-import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
+import { useCallback, useEffect, useState } from 'react'
+import { Link, useLocation, useNavigationType, useSearchParams } from 'react-router'
 import { supabase } from '../lib/supabase'
 import { formatPrice, friendlyError } from '../lib/helpers'
-import { deleteImages } from '../lib/images'
+import { deleteImages, productPhotos } from '../lib/images'
 
 const PAGE_SIZE = 20
 
+function photoCount(product) {
+  const count = productPhotos(product).length
+  if (count === 0) return 'No photos yet'
+  return count === 1 ? '1 photo' : `${count} photos`
+}
+
 function ProductsPage() {
   const [companies, setCompanies] = useState([])
-  const [search, setSearch] = useState('')
-  const [companyId, setCompanyId] = useState('')
-  const [page, setPage] = useState(0)
+  // The search, filters and page are kept in the address, so they are still there
+  // after editing a product
+  const [params, setParams] = useSearchParams()
+  const companyId = /^\d{1,15}$/.test(params.get('company') ?? '') ? params.get('company') : ''
+  const noPhotos = params.get('photos') === 'none'
+  const page = Math.max(0, (parseInt(params.get('page'), 10) || 1) - 1) // the first page is 0
+
+  // The search box has its own state, so no letter is lost when typing fast.
+  // It is filled again only when a link opens this page, not while typing.
+  const [search, setSearch] = useState(params.get('q') ?? '')
+  const { key } = useLocation()
+  const [openedKey, setOpenedKey] = useState(key)
+  if (useNavigationType() === 'PUSH' && key !== openedKey) {
+    setOpenedKey(key)
+    setSearch(params.get('q') ?? '')
+  }
   const [reload, setReload] = useState(0) // add 1 to load the list again
   const [result, setResult] = useState(null) // { products, total }
   const [error, setError] = useState('')
@@ -28,24 +47,46 @@ function ProductsPage() {
     loadCompanies()
   }, [])
 
+  // Changes one filter and returns to page 1, unless the page itself is changed
+  const change = useCallback(
+    (name, value) => {
+      setParams(
+        (current) => {
+          const next = new URLSearchParams(current)
+          next.delete('page')
+          if (value) next.set(name, value)
+          else next.delete(name)
+          return next
+        },
+        { replace: true },
+      )
+    },
+    [setParams],
+  )
+
   useEffect(() => {
     let ignore = false
 
     async function loadProducts() {
       let query = supabase
         .from('products')
-        .select('id, name, price, price_unit, image_url, companies(name), categories(name)', {
-          count: 'exact',
-        })
+        .select(
+          'id, name, price, price_unit, image_url, extra_image_urls, companies(name), categories(name)',
+          { count: 'exact' },
+        )
         .order('name')
         .order('id')
         .range(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE - 1)
       if (search.trim()) query = query.ilike('name', `%${search.trim()}%`)
       if (companyId) query = query.eq('company_id', companyId)
+      if (noPhotos) query = query.is('image_url', null)
 
       const { data, count, error: loadError } = await query
       if (ignore) return
-      if (loadError) {
+      // This page became empty, for example after its last product got a photo
+      if (page > 0 && (loadError?.code === 'PGRST103' || data?.length === 0)) {
+        change('page', '')
+      } else if (loadError) {
         setError(friendlyError(loadError))
       } else {
         setError('')
@@ -59,7 +100,7 @@ function ProductsPage() {
       ignore = true
       clearTimeout(timer)
     }
-  }, [search, companyId, page, reload])
+  }, [search, companyId, noPhotos, page, reload, change])
 
   async function handleDelete(product) {
     if (!window.confirm(`Delete "${product.name}"? This cannot be undone.`)) return
@@ -71,21 +112,28 @@ function ProductsPage() {
     if (deleteError) {
       setError(friendlyError(deleteError))
     } else {
-      await deleteImages([product.image_url])
-      // Go back one page when the last product on this page was deleted
-      if (result.products.length === 1 && page > 0) setPage(page - 1)
+      await deleteImages(productPhotos(product))
       setReload((value) => value + 1)
     }
     setBusy(false)
   }
 
+  const from = params.size > 0 ? `?${params}` : ''
   const pages = result ? Math.max(1, Math.ceil(result.total / PAGE_SIZE)) : 1
 
   return (
     <>
       <div className="page-title">
         <h1>Products</h1>
-        <Link className="button" to="/admin/products/new">Add product</Link>
+        <div className="row">
+          <Link
+            className="button secondary"
+            to={`/admin/products/import${companyId ? `?company=${companyId}` : ''}`}
+          >
+            Import from Excel
+          </Link>
+          <Link className="button" to="/admin/products/new" state={{ from }}>Add product</Link>
+        </div>
       </div>
 
       <div className="two-columns">
@@ -96,7 +144,7 @@ function ProductsPage() {
             value={search}
             onChange={(event) => {
               setSearch(event.target.value)
-              setPage(0)
+              change('q', event.target.value)
             }}
           />
         </label>
@@ -104,10 +152,7 @@ function ProductsPage() {
           Company
           <select
             value={companyId}
-            onChange={(event) => {
-              setCompanyId(event.target.value)
-              setPage(0)
-            }}
+            onChange={(event) => change('company', event.target.value)}
           >
             <option value="">All companies</option>
             {companies.map((company) => (
@@ -115,12 +160,26 @@ function ProductsPage() {
             ))}
           </select>
         </label>
+        <label className="field">
+          Photos
+          <select
+            value={noPhotos ? 'none' : ''}
+            onChange={(event) => change('photos', event.target.value)}
+          >
+            <option value="">All products</option>
+            <option value="none">No photos yet</option>
+          </select>
+        </label>
       </div>
 
       {error && <p className="error" role="alert">{error}</p>}
       {!result && !error && <p>Loading...</p>}
       {result?.total === 0 && (
-        <p>{search || companyId ? 'No product matches your search.' : 'No products yet.'}</p>
+        <p>
+          {search || companyId || noPhotos
+            ? 'No product matches your search.'
+            : 'No products yet.'}
+        </p>
       )}
 
       {result?.products.length > 0 && (
@@ -132,13 +191,14 @@ function ProductsPage() {
                 <strong>{product.name}</strong>
                 <div className="muted">
                   {product.companies.name} · {product.categories.name} ·{' '}
-                  {formatPrice(product.price, product.price_unit)}
+                  {formatPrice(product.price, product.price_unit)} · {photoCount(product)}
                 </div>
               </div>
               <Link
                 className="button secondary"
                 aria-label={`Edit ${product.name}`}
                 to={`/admin/products/${product.id}`}
+                state={{ from }}
               >
                 Edit
               </Link>
@@ -160,7 +220,7 @@ function ProductsPage() {
           <button
             className="button secondary"
             disabled={page === 0}
-            onClick={() => setPage(page - 1)}
+            onClick={() => change('page', page)}
           >
             Previous
           </button>
@@ -168,7 +228,7 @@ function ProductsPage() {
           <button
             className="button secondary"
             disabled={page + 1 >= pages}
-            onClick={() => setPage(page + 1)}
+            onClick={() => change('page', page + 2)}
           >
             Next
           </button>
