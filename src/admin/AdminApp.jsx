@@ -8,6 +8,7 @@ import EventsPage from './EventsPage.jsx'
 import LoginPage from './LoginPage.jsx'
 import NameListPage from './NameListPage.jsx'
 import ProductFormPage from './ProductFormPage.jsx'
+import ProductImportPage from './ProductImportPage.jsx'
 import ProductsPage from './ProductsPage.jsx'
 import NotFoundPage from '../pages/NotFoundPage.jsx'
 
@@ -23,6 +24,7 @@ function AdminApp() {
         <Route path="companies/new" element={<CompanyFormPage key="new" />} />
         <Route path="companies/:id" element={<CompanyFormPage key="edit" />} />
         <Route path="products" element={<ProductsPage />} />
+        <Route path="products/import" element={<ProductImportPage />} />
         <Route path="products/new" element={<ProductFormPage key="new" />} />
         <Route path="products/:id" element={<ProductFormPage key="edit" />} />
         <Route

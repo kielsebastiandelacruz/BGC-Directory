@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router'
+import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { supabase } from '../lib/supabase'
 import { friendlyError, textOrNull } from '../lib/helpers'
-import { saveWithImage } from '../lib/images'
-import ImageField from './ImageField.jsx'
+import { productPhotos, saveWithPhotos } from '../lib/images'
+import PhotosField from './PhotosField.jsx'
 
 const UNITS = ['piece', 'bag', 'box', 'kilo', 'meter', 'foot', 'liter', 'gallon', 'roll', 'sheet', 'set']
 
@@ -19,9 +19,13 @@ const EMPTY_FORM = {
 function ProductFormPage() {
   const { id } = useParams() // empty when adding a new product
   const navigate = useNavigate()
+  // Go back to the same search and page of the product list
+  const listAddress = `/admin/products${useLocation().state?.from ?? ''}`
 
   const [form, setForm] = useState(EMPTY_FORM)
-  const [image, setImage] = useState({ savedUrl: null, file: null, removed: false })
+  const [savedUrls, setSavedUrls] = useState([])
+  const [photos, setPhotos] = useState([])
+  const [preparing, setPreparing] = useState(false) // photos are being made smaller
   const [companies, setCompanies] = useState([])
   const [categories, setCategories] = useState([])
   const [loaded, setLoaded] = useState(false)
@@ -53,7 +57,9 @@ function ProductFormPage() {
             Object.keys(EMPTY_FORM).map((key) => [key, String(product[key] ?? '')]),
           ),
         )
-        setImage({ savedUrl: product.image_url, file: null, removed: false })
+        const urls = productPhotos(product)
+        setSavedUrls(urls)
+        setPhotos(urls.map((url) => ({ url })))
       }
       setLoaded(true)
     }
@@ -65,7 +71,7 @@ function ProductFormPage() {
     setForm((current) => ({ ...current, [name]: value }))
   }
 
-  async function saveProduct(imageUrl) {
+  async function saveProduct([mainUrl = null, ...extraUrls]) {
     const values = {
       name: form.name.trim(),
       description: textOrNull(form.description),
@@ -73,7 +79,8 @@ function ProductFormPage() {
       category_id: Number(form.category_id),
       price: form.price === '' ? null : Number(form.price),
       price_unit: textOrNull(form.price_unit),
-      image_url: imageUrl,
+      image_url: mainUrl,
+      extra_image_urls: extraUrls,
     }
     const table = supabase.from('products')
     const request = id ? table.update(values).eq('id', id) : table.insert(values)
@@ -86,8 +93,8 @@ function ProductFormPage() {
     setBusy(true)
     setError('')
     try {
-      await saveWithImage({ folder: 'products', image, save: saveProduct })
-      navigate('/admin/products')
+      await saveWithPhotos({ folder: 'products', savedUrls, photos, save: saveProduct })
+      navigate(listAddress)
     } catch (saveError) {
       setError(friendlyError(saveError))
       setBusy(false)
@@ -176,14 +183,14 @@ function ProductFormPage() {
           Description
           <textarea name="description" rows="4" value={form.description} onChange={handleChange} />
         </label>
-        <ImageField label="Product image" value={image} onChange={setImage} />
+        <PhotosField photos={photos} onChange={setPhotos} onPreparing={setPreparing} />
 
         {error && <p className="error" role="alert">{error}</p>}
         <div className="row">
-          <button className="button" disabled={busy}>
+          <button className="button" disabled={busy || preparing}>
             {busy ? 'Saving...' : 'Save product'}
           </button>
-          <Link className="button secondary" to="/admin/products">Cancel</Link>
+          <Link className="button secondary" to={listAddress}>Cancel</Link>
         </div>
       </form>
     </>

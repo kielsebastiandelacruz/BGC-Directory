@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { supabase } from '../lib/supabase'
 import { friendlyError } from '../lib/helpers'
-import { deleteImages } from '../lib/images'
+import { deleteImages, productPhotos } from '../lib/images'
+import { loadAll } from '../lib/loadAll'
 
 function CompaniesPage() {
   const [companies, setCompanies] = useState(null)
@@ -31,12 +32,22 @@ function CompaniesPage() {
 
     setBusy(true)
     setError('')
-    // Remember the product images first, because the products disappear too
-    const { data: products } = await supabase
-      .from('products')
-      .select('image_url')
-      .eq('company_id', company.id)
-      .not('image_url', 'is', null)
+    // Remember the product photos first, because the products disappear too
+    let products
+    try {
+      products = await loadAll(() =>
+        supabase
+          .from('products')
+          .select('image_url, extra_image_urls')
+          .eq('company_id', company.id)
+          .not('image_url', 'is', null)
+          .order('id'),
+      )
+    } catch (loadError) {
+      setError(friendlyError(loadError))
+      setBusy(false)
+      return
+    }
     const { error: deleteError } = await supabase
       .from('companies')
       .delete()
@@ -46,7 +57,7 @@ function CompaniesPage() {
     } else {
       await deleteImages([
         company.logo_url,
-        ...(products ?? []).map((product) => product.image_url),
+        ...products.flatMap(productPhotos),
       ])
       await load()
     }
