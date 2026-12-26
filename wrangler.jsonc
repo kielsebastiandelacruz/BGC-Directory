@@ -1,0 +1,16 @@
+// Settings for Cloudflare, the free host of the live website
+{
+  "name": "bgc-directory", // must match the project name in the Cloudflare dashboard
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Lets addresses such as /companies/3 open directly and survive a refresh
+    "not_found_handling": "single-page-application"
+  },
+  // Runs scheduled() in worker/index.js every 4 hours
+  "triggers": { "crons": ["0 */4 * * *"] },
+  "observability": { "enabled": true }
+}
