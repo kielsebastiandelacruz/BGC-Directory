@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { supabase } from '../lib/supabase'
 import { friendlyError } from '../lib/helpers'
+import ActivityList from './ActivityList.jsx'
 
 const TABLES = [
   { table: 'companies', label: 'Companies' },
@@ -13,6 +14,7 @@ const TABLES = [
 
 function DashboardPage() {
   const [counts, setCounts] = useState({})
+  const [activity, setActivity] = useState(null)
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -33,7 +35,17 @@ function DashboardPage() {
         ),
       )
     }
+    async function loadActivity() {
+      const { data, error: activityError } = await supabase
+        .from('admin_activity')
+        .select('*')
+        .order('id', { ascending: false })
+        .limit(5)
+      if (activityError) setError(friendlyError(activityError))
+      else setActivity(data)
+    }
     loadCounts()
+    loadActivity()
   }, [])
 
   return (
@@ -57,6 +69,12 @@ function DashboardPage() {
       <p className="muted">
         First time? Add categories and services first, then companies, then products.
       </p>
+      <div className="page-title">
+        <h2>Latest activity</h2>
+        <Link to="/admin/activity">See all activity</Link>
+      </div>
+      {activity?.length === 0 && <p>Nothing recorded yet.</p>}
+      {activity?.length > 0 && <ActivityList items={activity} />}
     </>
   )
 }

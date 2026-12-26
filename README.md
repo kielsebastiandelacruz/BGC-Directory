@@ -14,13 +14,19 @@ hosted on Cloudflare Workers.
 4. Run `npm run dev` and open http://localhost:5173.
 
 For a new Supabase project, first run the files in `supabase/migrations` in the Supabase SQL
-Editor, in order: 001, then 002.
+Editor, in order: 001, 002, then 003.
 
 ## Add many products with Excel
 
 In the admin, open Products > Import from Excel. Download the template, fill it in, then upload
 it. The rules for the rows are in `src/lib/productImport.js`. Photos are added on each product
 after the import, up to five per product.
+
+## See what each admin did
+
+In the admin, open Activity. The database records every add, change, delete and Excel import by
+itself, using the triggers in `supabase/migrations/003_admin_activity.sql`. Admins can read the
+list but cannot edit it.
 
 ## Put changes online
 

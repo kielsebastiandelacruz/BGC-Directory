@@ -18,23 +18,31 @@ const EMPTY_FORM = {
   projects: '',
 }
 
-// Saves the social links and services of a company. New rows are added before
-// old ones are deleted, so a lost connection never erases existing data.
+// Saves the social links and services of a company. Links that did not change are
+// left alone, so the activity list only shows real changes. New rows are added
+// before old ones are deleted, so a lost connection never erases existing data.
 async function saveLinks(companyId, socials, serviceIds) {
-  const { data: oldSocials, error: readError } = await supabase
+  const { data: savedSocials, error: readError } = await supabase
     .from('company_socials')
-    .select('id')
+    .select('id, platform, url')
     .eq('company_id', companyId)
+    .order('id')
   if (readError) throw readError
 
-  if (socials.length > 0) {
-    const { error } = await supabase.from('company_socials').insert(
-      socials.map(({ platform, url }) => ({
-        company_id: companyId,
-        platform,
-        url: url.trim(),
-      })),
+  const wanted = socials.map(({ platform, url }) => ({ platform, url: url.trim() }))
+  const same =
+    wanted.length === savedSocials.length &&
+    wanted.every(
+      (row, index) =>
+        row.platform === savedSocials[index].platform && row.url === savedSocials[index].url,
     )
+  const newSocials = same ? [] : wanted
+  const oldSocials = same ? [] : savedSocials
+
+  if (newSocials.length > 0) {
+    const { error } = await supabase
+      .from('company_socials')
+      .insert(newSocials.map((row) => ({ ...row, company_id: companyId })))
     if (error) throw error
   }
   if (oldSocials.length > 0) {
@@ -104,7 +112,11 @@ function CompanyFormPage() {
           ),
         )
         setImage({ savedUrl: company.logo_url, file: null, removed: false })
-        setSocials(company.company_socials.map((row) => ({ ...row, key: row.id })))
+        setSocials(
+          company.company_socials
+            .sort((a, b) => a.id - b.id)
+            .map((row) => ({ ...row, key: row.id })),
+        )
         setServiceIds(company.company_services.map((row) => row.service_id))
       }
       setLoaded(true)

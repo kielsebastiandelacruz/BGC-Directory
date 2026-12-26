@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router'
+import ActivityPage from './ActivityPage.jsx'
 import AdminLayout from './AdminLayout.jsx'
 import CompaniesPage from './CompaniesPage.jsx'
 import CompanyFormPage from './CompanyFormPage.jsx'
@@ -54,6 +55,7 @@ function AdminApp() {
         <Route path="events" element={<EventsPage />} />
         <Route path="events/new" element={<EventFormPage key="new" />} />
         <Route path="events/:id" element={<EventFormPage key="edit" />} />
+        <Route path="activity" element={<ActivityPage />} />
       </Route>
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
