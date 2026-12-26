@@ -11,6 +11,7 @@ const LINKS = [
   { to: '/admin/categories', label: 'Categories' },
   { to: '/admin/services', label: 'Services' },
   { to: '/admin/events', label: 'Events' },
+  { to: '/admin/activity', label: 'Activity' },
 ]
 
 // 'local' logs out this device only and also works with no internet
@@ -64,7 +65,7 @@ function AdminLayout() {
         </div>
       </header>
       <main className="admin-main">
-        <Outlet />
+        <Outlet context={{ email }} />
       </main>
     </div>
   )
